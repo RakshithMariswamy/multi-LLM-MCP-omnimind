@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-surface: theme(colors.zinc.900);
+    --color-surface-hover: theme(colors.zinc.800);
+    --color-surface-border: theme(colors.zinc.700);
+    --color-brand: theme(colors.emerald.500);
+    --color-brand-hover: theme(colors.emerald.400);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background-color: theme(colors.zinc.950);
+    color: theme(colors.zinc.100);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme(colors.zinc.700);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme(colors.zinc.600);
+  }
+
+  /* Selection */
+  ::selection {
+    background: theme(colors.emerald.500 / 30%);
+  }
+}
+
+@layer utilities {
+  .animate-blink {
+    animation: blink 1.2s step-end infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
